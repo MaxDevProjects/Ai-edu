@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-labelledby="title desc">
+  <title id="title">Les GnoMades</title>
+  <desc id="desc">Minimal compass badge used as PWA icon</desc>
+  <rect width="192" height="192" rx="32" fill="#0f172a"/>
+  <circle cx="96" cy="96" r="60" fill="#1dd3b0"/>
+  <path d="M96 52l18 44-18 44-18-44z" fill="#0f172a"/>
+  <circle cx="96" cy="96" r="10" fill="#f7f4ea"/>
+</svg>

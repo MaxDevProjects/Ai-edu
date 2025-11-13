@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Les GnoMades</title>
+  <desc id="desc">Large compass badge used as PWA icon</desc>
+  <rect width="512" height="512" rx="96" fill="#0f172a"/>
+  <circle cx="256" cy="256" r="180" fill="#1dd3b0"/>
+  <path d="M256 132l60 124-60 124-60-124z" fill="#0f172a"/>
+  <circle cx="256" cy="256" r="32" fill="#f7f4ea"/>
+</svg>

@@ -1,0 +1,8 @@
+**/__pycache__/
+**/.env
+node_modules
+frontend/.nuxt
+frontend/.output
+.env
+.DS_Store
+.idea
