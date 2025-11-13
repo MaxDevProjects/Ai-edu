@@ -1,0 +1,104 @@
+version: "3.9"
+
+services:
+  frontend:
+    build: ./frontend
+    command: ["npm", "run", "dev", "--", "-o"]
+    ports:
+      - "3000:3000"
+    environment:
+      - NUXT_PUBLIC_API_BASE=http://api:8000
+    depends_on:
+      - api
+    volumes:
+      - ./frontend:/app
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file:
+      - api/.env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+      - ia-global
+      - ia-household
+    volumes:
+      - ./api:/app
+    restart: unless-stopped
+
+  ia-global:
+    build: ./ia-global
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8100"]
+    env_file:
+      - ia-global/.env
+    ports:
+      - "8100:8100"
+    depends_on:
+      - llm
+    volumes:
+      - ./ia-global:/app
+    restart: unless-stopped
+
+  ia-household:
+    build: ./ia-household
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8200"]
+    env_file:
+      - ia-household/.env
+    ports:
+      - "8200:8200"
+    depends_on:
+      - db
+      - llm
+    volumes:
+      - ./ia-household:/app
+    restart: unless-stopped
+
+  llm:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./models:/root/.ollama
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: gnomades
+      POSTGRES_USER: gnomades
+      POSTGRES_PASSWORD: gnomades
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: gnomades
+      MINIO_ROOT_PASSWORD: gnomades123
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  redis_data:
+  minio_data:
